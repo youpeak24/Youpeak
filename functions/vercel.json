@@ -16,6 +16,8 @@
       "has": [{ "type": "host", "value": "api.youpeak.app" }],
       "destination": "/api"
     },
+    { "source": "/ping", "destination": "/api" },
+    { "source": "/health", "destination": "/api" },
     { "source": "/admin/(.*)", "destination": "/api" },
     { "source": "/client/(.*)", "destination": "/api" },
     { "source": "/internal/(.*)", "destination": "/api" },

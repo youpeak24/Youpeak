@@ -6,11 +6,12 @@ const isLocalhost = Boolean(
       window.location.hostname === "[::1]")
 );
 
-export const baseURL =
-  process.env.REACT_APP_BASE_URL ||
+export const baseURL = (
+  (process.env.REACT_APP_BASE_URL || "").trim() ||
   (isLocalhost
     ? "http://localhost:5001/"
-    : "/");
+    : "/")
+).replace(/\/+$/, "") + "/";
 
 // Shared API key — must equal the backend `secretKey` env var.
 // Set REACT_APP_SECRET_KEY in the Vercel project env.

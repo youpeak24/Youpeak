@@ -10,7 +10,7 @@
  *     the server will actually charge
  *
  * Configuration (Vite env, all public values — see .env.example):
- *   VITE_API_BASE_URL      backend origin, e.g. https://api.youpeak.app
+ *   VITE_API_BASE_URL      backend origin, e.g. https://youpeak-api.vercel.app
  *   VITE_API_KEY           the same client key the app and admin panel ship with
  *   VITE_FIREBASE_API_KEY  Firebase web API key (public by design)
  *
@@ -21,7 +21,7 @@
 const env = (typeof import.meta !== "undefined" && import.meta.env) || {};
 
 export const PORTAL_CONFIG = {
-  apiBase: String(env.VITE_API_BASE_URL || "https://api.youpeak.app").replace(/\/+$/, ""),
+  apiBase: String(env.VITE_API_BASE_URL || "https://youpeak-api.vercel.app").replace(/\/+$/, ""),
   apiKey: String(env.VITE_API_KEY || ""),
   firebaseKey: String(env.VITE_FIREBASE_API_KEY || "AIzaSyA3LefltA4wG0htRi1mJM8rGYIjdNoeqjM"),
   adminPanelUrl: String(env.VITE_ADMIN_PANEL_URL || "https://admin.youpeak.app"),

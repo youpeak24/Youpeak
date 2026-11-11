@@ -1,5 +1,5 @@
 param(
-    [string]$ApiBaseUrl = 'https://api.youpeak.app/',
+    [string]$ApiBaseUrl = 'https://youpeak-api.vercel.app/',
     [string]$AppDomain = 'youpeak.app'
 )
 
@@ -47,8 +47,8 @@ try {
     $outputRoot = Join-Path $appRoot 'build/web'
     $staticConfig = Get-Content -LiteralPath (Join-Path $appRoot 'web/vercel.json') -Raw | ConvertFrom-Json
     foreach ($rule in $staticConfig.rewrites) {
-        if ($rule.destination.StartsWith('https://api.youpeak.app/')) {
-            $rule.destination = $apiUri.AbsoluteUri + $rule.destination.Substring('https://api.youpeak.app/'.Length)
+        if ($rule.destination.StartsWith('https://youpeak-api.vercel.app/')) {
+            $rule.destination = $apiUri.AbsoluteUri + $rule.destination.Substring('https://youpeak-api.vercel.app/'.Length)
         }
     }
     [System.IO.File]::WriteAllText((Join-Path $outputRoot 'vercel.json'), ($staticConfig | ConvertTo-Json -Depth 10), $utf8WithoutBom)

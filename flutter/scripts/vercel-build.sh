@@ -54,4 +54,17 @@ BUILD_ID="web-$(date -u +%Y%m%d-%H%M%S)" API_BASE_URL="$API_BASE_URL" node -e '
 
 flutter build web --release --no-wasm-dry-run "--dart-define-from-file=$DEFINES"
 test -f build/web/index.html && test -f build/web/main.dart.js
+# Include routing when build/web is uploaded directly, and honor API overrides
+# for App Links verification as well as application requests.
+API_BASE_URL="$API_BASE_URL" node -e '
+  const fs = require("node:fs");
+  const config = JSON.parse(fs.readFileSync("web/vercel.json", "utf8"));
+  for (const rule of config.rewrites) {
+    const prefix = "https://youpeak-api.vercel.app/";
+    if (rule.destination.startsWith(prefix)) {
+      rule.destination = process.env.API_BASE_URL + rule.destination.slice(prefix.length);
+    }
+  }
+  fs.writeFileSync("build/web/vercel.json", JSON.stringify(config, null, 2));
+'
 echo "Consumer web build ready: build/web"

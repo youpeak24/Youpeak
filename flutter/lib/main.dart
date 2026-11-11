@@ -9,7 +9,6 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:youpeak/firebase_options.dart';
 import 'package:floating/floating.dart';
 import 'package:youpeak/core/config/build_config.dart';
@@ -49,7 +48,6 @@ import 'package:youpeak/core/settings/app_settings.dart';
 import 'package:youpeak/core/constants/app_string.dart';
 import 'package:youpeak/core/theme/theme_services.dart';
 import 'package:youpeak/core/theme/theme_view.dart';
-import 'package:mobile_device_identifier/mobile_device_identifier.dart';
 import 'package:zego_express_engine/zego_express_engine.dart';
 import 'package:youpeak/core/platform/platform_info.dart';
 import 'package:youpeak/core/platform/app_layout.dart';
@@ -158,7 +156,8 @@ void main() async {
   }
 
   // Non-blocking background initializations
-  CustomCheckInternet.onCheck();
+  // Initialize the state before plugins inspect it during their startup.
+  await CustomCheckInternet.onCheck();
   DeepLinkServices.onInitDeepLinks();
   CustomWatchTime.init();
   if (!kIsWeb) {
@@ -525,7 +524,7 @@ Future<void> createEngine() async {
       ));
     }
   } catch (e) {
-    print("createEngine error => $e");
+    log("createEngine error => $e");
   }
 }
 

@@ -26,7 +26,7 @@ class BuildConfig {
     "API_SECRET_KEY",
     defaultValue: "kGnzrKz6XMyZTRNH1O849UfL8gb2WlfSXB6ub0UumgVGNPhO",
   );
-  static const String _apiBase = String.fromEnvironment("API_BASE_URL", defaultValue: "https://api.youpeak.app/");
+  static const String _apiBase = String.fromEnvironment("API_BASE_URL", defaultValue: "https://youpeak-api.vercel.app/");
   static const bool _useLocalDev = bool.fromEnvironment("USE_LOCAL_DEV", defaultValue: false);
   static const String _authEmulator = String.fromEnvironment("AUTH_EMULATOR", defaultValue: "");
   static const String _firestoreEmulator = String.fromEnvironment("FIRESTORE_EMULATOR", defaultValue: "");

@@ -34,18 +34,14 @@ app.use((req, res, next) => {
     }
     return next();
   }
-  express.json({ limit: "50mb", verify: (r, _res, buf) => { r.rawBody = buf; } })(req, res, (err) => {
-    next();
-  });
+  express.json({ limit: "50mb", verify: (r, _res, buf) => { r.rawBody = buf; } })(req, res, next);
 });
 
 app.use((req, res, next) => {
   if (req.body && typeof req.body === "object") {
     return next();
   }
-  express.urlencoded({ limit: "50mb", extended: true })(req, res, (err) => {
-    next();
-  });
+  express.urlencoded({ limit: "50mb", extended: true })(req, res, next);
 });
 
 //logging middleware
@@ -61,6 +57,12 @@ require("./util/validateEnv")();
 
 //connection.js (100% Firebase Firestore)
 const db = require("./util/connection");
+
+// Liveness does not wait for settings or claim external services are ready.
+app.get(["/ping", "/api/ping", "/health"], (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ status: true, service: "youpeak-api", dependenciesChecked: false });
+});
 
 //fs
 const fs = require("fs");
@@ -166,9 +168,9 @@ app.use((err, req, res, next) => {
   if (res.headersSent) {
     return next(err);
   }
-  return res.status(200).json({
+  return res.status(err.status || err.statusCode || 500).json({
     status: false,
-    message: err.message || "An unexpected error occurred",
+    message: (err.status || err.statusCode) === 400 ? "Invalid request body" : "An unexpected error occurred",
   });
 });
 

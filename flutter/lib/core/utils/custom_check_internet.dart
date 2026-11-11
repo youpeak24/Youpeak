@@ -1,15 +1,19 @@
+import 'dart:async';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:get/get.dart';
 import 'package:youpeak/core/settings/app_settings.dart';
 
 class CustomCheckInternet {
   static RxBool isConnect = false.obs;
-  static void onCheck() async {
+  static StreamSubscription<ConnectivityResult>? _subscription;
+
+  static Future<void> onCheck() async {
     // Initial check to get the current status immediately
     final ConnectivityResult result = await Connectivity().checkConnectivity();
     _updateState(result);
 
-    Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
+    _subscription ??= Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
       _updateState(result);
     });
   }
