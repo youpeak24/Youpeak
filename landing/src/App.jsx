@@ -12,6 +12,7 @@ import GrievanceCompliance from "./components/GrievanceCompliance";
 import FaqAccordion from "./components/FaqAccordion";
 import DownloadCTA from "./components/DownloadCTA";
 import Footer from "./components/Footer";
+import FloatingSocialButtons from "./components/FloatingSocialButtons";
 import { loadSession, logout as portalLogout, onSessionChange } from "./lib/portal";
 
 const QrModal = lazy(() => import("./components/QrModal"));
@@ -80,6 +81,7 @@ export default function App() {
         <DownloadCTA onOpenQr={() => setQrOpen(true)} />
       </main>
       <Footer />
+      <FloatingSocialButtons />
       {!chatReady && (
         <button
           type="button"

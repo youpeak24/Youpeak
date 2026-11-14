@@ -1,6 +1,7 @@
 import React from "react";
 import { Mail, MapPin, Globe } from "lucide-react";
-import { POLICY_LINKS, SITE } from "../config/site";
+import { POLICY_LINKS, SITE, SOCIAL_LINKS } from "../config/site";
+import { SocialIcon } from "./SocialIcons";
 import StoreAvailability from "./StoreAvailability";
 
 const LINKS = {
@@ -89,6 +90,23 @@ export default function Footer() {
                 <Globe className="w-3.5 h-3.5 shrink-0" />
                 <a href={SITE.url} className="hover:text-slate-900">www.youpeak.org</a>
               </div>
+            </div>
+
+            {/* Social media icons */}
+            <div className="flex items-center gap-2.5 pt-1">
+              {SOCIAL_LINKS.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  title={item.label}
+                  className="w-8 h-8 rounded-lg bg-slate-200/70 hover:bg-slate-300 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors"
+                >
+                  <SocialIcon name={item.name} className="w-4 h-4" />
+                </a>
+              ))}
             </div>
 
             <p className="text-[11px] text-slate-400">

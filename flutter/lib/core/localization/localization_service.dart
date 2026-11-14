@@ -51,8 +51,11 @@ class LocalizationService extends GetxService {
     final bool isFirstLaunch = _storage.read(_versionKey) == null ||
         _storage.read(_langDataPrefix + currentLang) == null;
     if (isFirstLaunch) {
-      // Await so translations are fetched & injected before runApp() is called
-      await syncTranslations();
+      // Wait for translations before runApp(), but only briefly: on a slow
+      // connection this used to hold the app on the loading screen for ~20s
+      // (four sequential requests). The sync carries on in the background and
+      // the bundled translations are used until it lands.
+      await syncTranslations().timeout(const Duration(seconds: 6), onTimeout: () {});
     } else {
       syncTranslations(); // background update on subsequent launches
     }

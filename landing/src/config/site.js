@@ -34,3 +34,21 @@ export const POLICY_LINKS = Object.freeze({
   contact: "/contact",
   sitemap: "/sitemap",
 });
+
+export const SOCIAL_LINKS = Object.freeze([
+  {
+    name: "Instagram",
+    label: "Follow on Instagram",
+    url: "https://www.instagram.com/youpeakofficial/?hl=en",
+  },
+  {
+    name: "YouTube",
+    label: "Subscribe on YouTube",
+    url: "https://www.youtube.com/@Youpeakmedia",
+  },
+  {
+    name: "Facebook",
+    label: "Follow on Facebook",
+    url: "https://www.facebook.com/profile.php?id=61594803248357",
+  },
+]);

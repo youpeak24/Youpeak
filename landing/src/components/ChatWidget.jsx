@@ -252,7 +252,7 @@ export default function ChatWidget({ initialOpen = false }) {
       {/* TEASER BUBBLE */}
       {teaser && !open && (
         <div
-          className="fixed bottom-24 right-5 z-40 max-w-[250px] rounded-2xl rounded-br-md bg-white px-4 py-3 shadow-2xl shadow-slate-900/15 ring-1 ring-slate-200"
+          className="fixed bottom-5 right-22 sm:bottom-6 sm:right-24 z-40 max-w-[250px] rounded-2xl rounded-br-md bg-white px-4 py-3 shadow-2xl shadow-slate-900/15 ring-1 ring-slate-200"
           style={{ animation: "slide-up 0.35s ease-out" }}
         >
           <button
