@@ -27,6 +27,7 @@ import MainEarnings from "./Earnings/MainEarnings";
 import ManageReward from "./RewardSetting/ManageReward";
 import CoinPlan from "./Coin/CoinPlan";
 import CoinPlanHistory from "./Earnings/CoinPlanHistory";
+import RedeemCodeManagement from "./RedeemCode/RedeemCodeManagement";
 import AgencyList from "./Agency/AgencyList";
 import AgencyDashboard from "./Agency/AgencyDashboard";
 import AgencyReports from "./Reports/AgencyReports";
@@ -148,6 +149,7 @@ const Admin = (props) => {
               <Route path="/allreport" element={<ManageReport />} />
               <Route path="/premiumPlanTable" element={<PremiumPlan />} />
               <Route path="/coinPlanTable" element={<CoinPlan />} />
+              <Route path="/redeemCodes" element={<RedeemCodeManagement />} />
               <Route path="/coinplanhistory" element={<CoinPlanHistory />} />
               <Route path="/withdrawRequest" element={<ManageWithDraw />} />
               <Route path="/reward" element={<ManageReward />} />

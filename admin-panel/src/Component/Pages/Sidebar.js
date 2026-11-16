@@ -17,7 +17,7 @@ import {
   IconReport, IconSettings, IconUser, IconUserQuestion, IconUserSquareRounded,
   IconVideo, IconX, IconBuildingStore, IconUsersGroup, IconShare3,
   IconShieldCheck, IconCopy, IconAdjustmentsHorizontal, IconCrown, IconRocket,
-  IconCash, IconShieldLock, IconAd2, IconAffiliate, IconHistory, IconWallet,
+  IconCash, IconShieldLock, IconAd2, IconAffiliate, IconHistory, IconWallet, IconTicket,
 } from "@tabler/icons-react";
 
 const Sidebar = () => {
@@ -148,6 +148,7 @@ const Sidebar = () => {
           heading: "FINANCIALS",
           items: [
             { name: "Coin Plan", path: "/admin/coinPlanTable", navIcon: <IconCoin size={15} />, onClick: handleCloseFunction },
+            { name: "Redeem Codes", path: "/admin/redeemCodes", navIcon: <IconTicket size={15} />, onClick: handleCloseFunction },
             { name: "Premium Plan", path: "/admin/premiumPlanTable", navIcon: <IconPremiumRights size={15} />, onClick: handleCloseFunction },
             { name: "Monetization Request", path: "/admin/allmonetizationRequest", navIcon: <IconEyeQuestion size={15} />, onClick: handleCloseFunction },
             { name: "Withdraw Request", path: "/admin/withdrawRequest", navIcon: <IconUserQuestion size={15} />, onClick: handleCloseFunction },

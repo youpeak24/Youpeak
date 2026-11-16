@@ -194,6 +194,10 @@ String historyType(num type) {
       {
         return "Peak Boost";
       }
+    case 22: // Gift card redeemed (backend util/redeemCode.service.js)
+      {
+        return "Gift Card Redeemed";
+      }
     default:
       {
         return "";

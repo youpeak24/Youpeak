@@ -92,6 +92,7 @@ route.use("/digitalPartner", AdminMiddleware, CheckScope, digitalPartner);
 route.use("/franchisePortal", AdminMiddleware, CheckScope, franchisePortal);
 route.use("/platformConfig", AdminMiddleware, CheckScope, require("./platformConfig.route"));
 route.use("/adCredits", AdminMiddleware, CheckScope, require("./adCredits.route"));
+route.use("/redeemCode", AdminMiddleware, CheckScope, require("./redeemCode.route"));
 route.use("/", admin);
 
 module.exports = route;

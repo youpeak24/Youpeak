@@ -30,6 +30,7 @@ import 'package:youpeak/features/profile/controller/profile_controller.dart';
 import 'package:youpeak/features/monetization/view/monetization_view.dart';
 import 'package:youpeak/features/monetization/view/preview_monetization.dart';
 import 'package:youpeak/features/wallet/view/my_wallet_view.dart';
+import 'package:youpeak/features/redeem_code/view/redeem_code_view.dart';
 import 'package:youpeak/features/premium/view/premium_plan_view.dart';
 import 'package:youpeak/features/premium/view/purchase_plan_view.dart';
 import 'package:youpeak/features/settings/view/settings_view.dart';
@@ -319,6 +320,14 @@ class ProfileView extends GetView<ProfileController> {
                     leading: AppIcons.wallet,
                     title: AppStrings.myWallet.tr,
                     callback: () => Get.to(() => const MyWalletView()),
+                  ),
+                  ProfileItemUi(
+                    leading: AppIcons.giftIcon,
+                    title: "Redeem Gift Card",
+                    callback: () async {
+                      await Get.to(() => const RedeemCodeView());
+                      controller.onGetRewardCoin();
+                    },
                   ),
                   ProfileItemUi(
                     leading: AppIcons.timeWatched,

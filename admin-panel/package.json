@@ -65,6 +65,7 @@
     "stripe": "^20.3.1",
     "sweetalert2": "^11.6.13",
     "web-vitals": "^2.1.4",
+    "xlsx": "^0.18.5",
     "zod": "^3.25.76"
   },
   "overrides": {

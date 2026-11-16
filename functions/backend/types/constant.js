@@ -85,6 +85,8 @@ exports.HISTORY_TYPE = {
   UNLOCK_VIDEO: 9,
   UNLOCK_SUBSCRIPTION: 10,
   PREMIUM_PLAN_BUY: 11,
+  // Admin-issued redeem code / gift card credited (see util/redeemCode.service.js).
+  GIFT_CARD_REDEEM: 22,
 };
 
 exports.LIVE_TYPE = {

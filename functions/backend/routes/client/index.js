@@ -45,6 +45,7 @@ const security = require("./security.route");
 const payout = require("./payout.route");
 const adCredits = require("./adCredits.route");
 const portal = require("./portal.route");
+const redeemCode = require("./redeemCode.route");
 
 // F-27: coin-locked videos' playback URLs only reach viewers who may play them.
 route.use(require("../../middleware/withholdLockedPlayback"));
@@ -94,5 +95,6 @@ route.use("/security", security);
 route.use("/payout", payout);
 route.use("/adCredits", adCredits);
 route.use("/portal", portal);
+route.use("/redeemCode", redeemCode);
 
 module.exports = route;

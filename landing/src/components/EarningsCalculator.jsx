@@ -31,12 +31,12 @@ const TIERS = [
     id: "bronze",
     name: "Bronze",
     fullName: "Bronze User (Starter)",
-    price: 990,
-    priceLabel: "₹990",
+    price: 999,
+    priceLabel: "₹999",
     cap: 2000,
     capINR: 20,
     monthlyCap: 600,
-    commission10: 99,
+    commission10: 100,
     multiplier: "~2.3x",
     multiplierVal: 2.301,
     referralCap: 10000,
@@ -46,12 +46,12 @@ const TIERS = [
     id: "silver",
     name: "Silver",
     fullName: "Silver User (Intermediate)",
-    price: 2490,
-    priceLabel: "₹2,490",
+    price: 2499,
+    priceLabel: "₹2,499",
     cap: 4000,
     capINR: 40,
     monthlyCap: 1200,
-    commission10: 249,
+    commission10: 250,
     multiplier: "~5.7x",
     multiplierVal: 5.753,
     referralCap: 25000,
@@ -61,12 +61,12 @@ const TIERS = [
     id: "gold",
     name: "Gold",
     fullName: "Gold User (Advanced)",
-    price: 4990,
-    priceLabel: "₹4,990",
+    price: 4999,
+    priceLabel: "₹4,999",
     cap: 12000,
     capINR: 120,
     monthlyCap: 3600,
-    commission10: 499,
+    commission10: 500,
     multiplier: "~11.5x",
     multiplierVal: 11.507,
     referralCap: 50000,
@@ -76,12 +76,12 @@ const TIERS = [
     id: "platinum",
     name: "Platinum",
     fullName: "Platinum User (Regional Pro)",
-    price: 9990,
-    priceLabel: "₹9,990",
+    price: 9999,
+    priceLabel: "₹9,999",
     cap: 16667,
     capINR: 166.67,
     monthlyCap: 5000,
-    commission10: 999,
+    commission10: 1000,
     multiplier: "~19.3x",
     multiplierVal: 19.332,
     referralCap: 84000,
@@ -91,12 +91,12 @@ const TIERS = [
     id: "diamond",
     name: "Diamond",
     fullName: "Diamond Pass (Special Pass)",
-    price: 24990,
-    priceLabel: "₹24,990",
+    price: 24999,
+    priceLabel: "₹24,999",
     cap: 33333,
     capINR: 333.33,
     monthlyCap: 10000,
-    commission10: 2499,
+    commission10: 2500,
     multiplier: "~23x",
     multiplierVal: 23.014,
     referralCap: 100000,
@@ -255,7 +255,7 @@ export default function EarningsCalculator({ onOpenQr }) {
     activeTier.monthlyCap,
     Math.round(dailyINR * 30),
   );
-  const basePerRef = 4345 / 30;
+  const basePerRef = 4350 / 30;
   const rawReferrals = refs * basePerRef * activeTier.multiplierVal;
   const monthlyReferrals = Math.min(
     activeTier.referralCap,
@@ -1059,7 +1059,7 @@ export default function EarningsCalculator({ onOpenQr }) {
                 <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                   Total Base Amount
                 </div>
-                <div className="text-xl font-black text-amber-600">₹4,345</div>
+                <div className="text-xl font-black text-amber-600">₹4,350</div>
                 <div className="text-[10px] text-slate-400">
                   1 ref per pass tier
                 </div>
@@ -1090,35 +1090,35 @@ export default function EarningsCalculator({ onOpenQr }) {
                     {[
                       {
                         tier: "Bronze Pass",
-                        price: "₹990",
-                        comm: "₹99",
+                        price: "₹999",
+                        comm: "₹100",
                         color:
                           "text-amber-700 bg-amber-500/5 border-amber-500/15",
                       },
                       {
                         tier: "Silver Pass",
-                        price: "₹2,490",
-                        comm: "₹249",
+                        price: "₹2,499",
+                        comm: "₹250",
                         color: "text-slate-700 bg-slate-50 border-slate-200",
                       },
                       {
                         tier: "Gold Pass",
-                        price: "₹4,990",
-                        comm: "₹499",
+                        price: "₹4,999",
+                        comm: "₹500",
                         color:
                           "text-yellow-700 bg-yellow-500/5 border-yellow-500/15",
                       },
                       {
                         tier: "Platinum Pass",
-                        price: "₹9,990",
-                        comm: "₹999",
+                        price: "₹9,999",
+                        comm: "₹1,000",
                         color:
                           "text-purple-700 bg-purple-500/5 border-purple-500/15",
                       },
                       {
                         tier: "Diamond Pass",
-                        price: "₹24,990",
-                        comm: "₹2,499",
+                        price: "₹24,999",
+                        comm: "₹2,500",
                         color: "text-cyan-700 bg-cyan-500/5 border-cyan-500/15",
                       },
                     ].map((row, idx) => (
@@ -1143,7 +1143,7 @@ export default function EarningsCalculator({ onOpenQr }) {
                 <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-700">
                   <span>1 Referral Across All 5 Tiers</span>
                   <span className="font-black text-emerald-600 text-sm">
-                    Total: ₹4,345
+                    Total: ₹4,350
                   </span>
                 </div>
               </div>

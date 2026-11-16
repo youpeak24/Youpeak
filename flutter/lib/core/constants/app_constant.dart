@@ -215,6 +215,9 @@ class Constant {
   static const adCreditsHistory = "client/adCredits/history";
   static const adCreditsConsume = "client/adCredits/consume";
 
+  // >>>>> >>>>> >>>>> Redeem Code (Gift Card) Api <<<<< <<<<< <<<<<<
+  static const redeemGiftCode = "client/redeemCode/redeem";
+
 // >>>>> >>>>> >>>>> Comment Page Api <<<<< <<<<< <<<<<<
   static const getAllComment = "client/videoComment/getComments";
   static const createComment = "client/videoComment/createComment";

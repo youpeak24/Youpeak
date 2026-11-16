@@ -12,11 +12,11 @@ const KNOWLEDGE = `
 - The site lists **100 coins = ₹1 INR**. Binding terms must confirm fees, expiry and redemption conditions.
 - Listed task caps:
   - Free: ₹0; up to ₹10/day and ₹300/month.
-  - Bronze: ₹990 one-time; up to ₹20/day and ₹600/month.
-  - Silver: ₹2,490 one-time; up to ₹40/day and ₹1,200/month.
-  - Gold: ₹4,990 one-time; up to ₹120/day and ₹3,600/month.
-  - Platinum: ₹9,990 one-time; up to ₹166.67/day and ₹5,000/month.
-  - Diamond: ₹24,990/year; up to ₹333.33/day and ₹10,000/month.
+  - Bronze: ₹999 one-time; up to ₹20/day and ₹600/month.
+  - Silver: ₹2,499 one-time; up to ₹40/day and ₹1,200/month.
+  - Gold: ₹4,999 one-time; up to ₹120/day and ₹3,600/month.
+  - Platinum: ₹9,999 one-time; up to ₹166.67/day and ₹5,000/month.
+  - Diamond: ₹24,999/year; up to ₹333.33/day and ₹10,000/month.
 - Every amount above is a cap, not a typical or guaranteed result. Actual eligible activity may be lower or zero.
 - The site describes daily ad, like and comment limits and optional Ad Credits. Approved terms must confirm how credits work and whether they expire.
 
