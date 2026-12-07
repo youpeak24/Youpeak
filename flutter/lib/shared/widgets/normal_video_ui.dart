@@ -174,6 +174,11 @@ class NormalVideoUi extends StatelessWidget {
                 PreviewVideoImage(videoId: videoId, videoImage: videoImage),
                 const ThumbnailScrim(height: 72, strength: 0.45),
                 Positioned(
+                  left: 10,
+                  bottom: 10,
+                  child: DurationBadge(text: CustomFormatNumber.convert(views), icon: Icons.visibility_rounded),
+                ),
+                Positioned(
                   right: 10,
                   bottom: 10,
                   child: DurationBadge(text: CustomFormatTime.convertSecond(videoTime)),

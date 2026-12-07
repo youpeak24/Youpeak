@@ -7,6 +7,7 @@ import 'package:youpeak/core/storage/database/database.dart';
 import 'package:youpeak/main.dart';
 import 'package:youpeak/features/home/controller/nav_home_controller.dart';
 import 'package:youpeak/features/home/widget/nav_home_widget.dart';
+import 'package:youpeak/features/home/widget/social_links_row.dart';
 import 'package:youpeak/features/notifications/view/notification_view.dart';
 import 'package:youpeak/features/tasker/presentation/tasker_dashboard_view.dart';
 import 'package:youpeak/features/profile/view/profile_view.dart';
@@ -53,12 +54,13 @@ class _NavHomePageViewState extends State<NavHomePageView> {
       pressedScale: 0.985,
       semanticLabel: "Search videos",
       child: Container(
-        height: 46,
-        padding: const EdgeInsets.symmetric(horizontal: 14),
+        height: 48,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           color: dark ? AppColor.darkElevated : AppColor.searchContainerBg,
-          borderRadius: BorderRadius.circular(AppRadius.control + 2),
+          borderRadius: BorderRadius.circular(26),
           border: Border.all(color: AppElevation.hairline(dark)),
+          boxShadow: dark ? const [] : [BoxShadow(color: const Color(0xFF0A2A18).withValues(alpha: 0.05), blurRadius: 10, offset: const Offset(0, 3))],
         ),
         child: Row(
           children: [
@@ -179,7 +181,8 @@ class _NavHomePageViewState extends State<NavHomePageView> {
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 6),
               child: _searchBar(),
             ),
-          const SizedBox(height: 6),
+          // Social links: YouTube, Instagram, Facebook, X, TikTok and more.
+          const SocialLinksRow(),
           // Category Filter Chips (Spec 2.B)
           SizedBox(
             width: double.infinity,

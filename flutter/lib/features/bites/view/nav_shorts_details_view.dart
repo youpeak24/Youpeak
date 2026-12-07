@@ -554,6 +554,13 @@ class _NavShortsDetailViewState extends State<NavShortsDetailView> {
     Get.to(() => CreateShortView());
   }
 
+  /// Double tap on the video: like only. It never removes an existing like
+  /// (use the like button for that), matching Instagram/TikTok behaviour.
+  void onDoubleTapLike() {
+    if (isPrivateContent.value) return;
+    if (!isLike.value) onClickLike();
+  }
+
   void onClickVideo() async {
     videoPlayerController!.value.isPlaying ? onStopVideo() : onPlayVideo();
     isShowIcon.value = true;
@@ -732,8 +739,9 @@ class _NavShortsDetailViewState extends State<NavShortsDetailView> {
                                 const Offstage(),
                           )),
                     ),
-                    GestureDetector(
+                    _DoubleTapLikeLayer(
                       onTap: onClickVideo,
+                      onDoubleTapLike: onDoubleTapLike,
                       child: Container(
                         height: Get.height,
                         width: double.infinity,
@@ -1038,8 +1046,12 @@ extension _DesktopBite on _NavShortsDetailViewState {
                                 ),
                               ),
                       ),
-                      // Click anywhere on the video to play/pause.
-                      GestureDetector(behavior: HitTestBehavior.opaque, onTap: onClickVideo),
+                      // Click anywhere on the video to play/pause; double-click to like.
+                      _DoubleTapLikeLayer(
+                        onTap: onClickVideo,
+                        onDoubleTapLike: onDoubleTapLike,
+                        child: const SizedBox.expand(),
+                      ),
                       Obx(
                         () => isShowIcon.value
                             ? Center(
@@ -1412,4 +1424,103 @@ class ShortsPrivateContentWidget extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Full-size tap surface for a Bite. A single tap calls [onTap]; a double tap
+/// calls [onDoubleTapLike] and bursts a heart at the tapped point. Extra rapid
+/// taps keep adding hearts, like Instagram/TikTok.
+class _DoubleTapLikeLayer extends StatefulWidget {
+  const _DoubleTapLikeLayer({
+    required this.onTap,
+    required this.onDoubleTapLike,
+    required this.child,
+  });
+
+  final VoidCallback onTap;
+  final VoidCallback onDoubleTapLike;
+  final Widget child;
+
+  @override
+  State<_DoubleTapLikeLayer> createState() => _DoubleTapLikeLayerState();
+}
+
+class _DoubleTapLikeLayerState extends State<_DoubleTapLikeLayer> {
+  static const _heartDuration = Duration(milliseconds: 900);
+
+  final List<_HeartBurst> _hearts = [];
+  Offset _lastDown = Offset.zero;
+  int _seq = 0;
+
+  void _onDoubleTap() {
+    widget.onDoubleTapLike();
+    HapticFeedback.lightImpact();
+
+    final id = _seq++;
+    // Small deterministic tilt so consecutive hearts don't stack identically.
+    final tilt = ((id % 5) - 2) * 0.08;
+    setState(() => _hearts.add(_HeartBurst(id: id, position: _lastDown, tilt: tilt)));
+
+    Future.delayed(_heartDuration, () {
+      if (!mounted) return;
+      setState(() => _hearts.removeWhere((h) => h.id == id));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: widget.onTap,
+      onDoubleTapDown: (d) => _lastDown = d.localPosition,
+      onDoubleTap: _onDoubleTap,
+      child: Stack(
+        fit: StackFit.passthrough,
+        clipBehavior: Clip.none,
+        children: [
+          widget.child,
+          for (final h in _hearts)
+            Positioned(
+              key: ValueKey(h.id),
+              left: h.position.dx - 60,
+              top: h.position.dy - 60,
+              child: IgnorePointer(
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: _heartDuration,
+                  builder: (context, t, _) {
+                    final pop = Curves.easeOutBack.transform((t / 0.3).clamp(0.0, 1.0));
+                    final fade = t < 0.65 ? 1.0 : (1 - (t - 0.65) / 0.35).clamp(0.0, 1.0);
+                    return Opacity(
+                      opacity: fade,
+                      child: Transform.translate(
+                        offset: Offset(0, -70 * Curves.easeOut.transform(t)),
+                        child: Transform.rotate(
+                          angle: h.tilt,
+                          child: Transform.scale(
+                            scale: pop,
+                            child: const Icon(
+                              Icons.favorite_rounded,
+                              size: 120,
+                              color: Color(0xFFFF2D55),
+                              shadows: [Shadow(color: Color(0x66000000), blurRadius: 18)],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeartBurst {
+  const _HeartBurst({required this.id, required this.position, required this.tilt});
+  final int id;
+  final Offset position;
+  final double tilt;
 }

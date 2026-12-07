@@ -118,10 +118,13 @@ class NotificationServices {
   void firebaseInit() async {
     FirebaseMessaging.onMessage.listen(
       (message) {
-        debugPrint("Notification Title: ${message.notification!.title}");
-        debugPrint("Notification Body: ${message.notification!.body}");
         debugPrint("Notification Data: ${message.data}");
-        
+        // A data-only message has nothing to show.
+        if (message.notification == null) return;
+        debugPrint("Notification Title: ${message.notification?.title}");
+        debugPrint("Notification Body: ${message.notification?.body}");
+
+
         final localNotification = model.Notification(
           id: Random.secure().nextInt(10000).toString(),
           title: message.notification?.title ?? "Notification",

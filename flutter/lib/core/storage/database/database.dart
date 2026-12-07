@@ -54,7 +54,8 @@ class Database {
 
   static bool get isDarkTheme => localStorage.read('isDarkMode') ?? false;
 
-  static int get loginType => localStorage.read("loginType");
+  // 0 = not signed in (nothing stored, e.g. after a logout).
+  static int get loginType => localStorage.read("loginType") ?? 0;
 
   static String? get loginUserId => localStorage.read("loginUserId");
 
@@ -62,7 +63,7 @@ class Database {
 
   static String? get channelId => localStorage.read("channelId");
 
-  static String get profileImage => localStorage.read("profileImage");
+  static String get profileImage => localStorage.read("profileImage") ?? "";
 
   static bool get isCreateHistory => localStorage.read("isCreateHistory") ?? true;
 

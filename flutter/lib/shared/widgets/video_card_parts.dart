@@ -7,9 +7,10 @@ import 'package:youpeak/core/theme/app_color.dart';
 
 /// Dark pill with the running time, bottom-right of a thumbnail.
 class DurationBadge extends StatelessWidget {
-  const DurationBadge({super.key, required this.text, this.fontSize = 11.5});
+  const DurationBadge({super.key, required this.text, this.fontSize = 11.5, this.icon});
 
   final String text;
+  final IconData? icon;
   final double fontSize;
 
   @override
@@ -20,14 +21,23 @@ class DurationBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         color: const Color(0xCC000000), // 80% black, readable on any thumbnail (Spec 2.E: >= 75%)
       ),
-      child: Text(
-        text,
-        style: GoogleFonts.urbanist(
-          color: AppColor.white,
-          fontSize: fontSize,
-          fontWeight: FontWeight.w700,
-          fontFeatures: const [FontFeature.tabularFigures()],
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: fontSize + 1.5, color: AppColor.white),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            text,
+            style: GoogleFonts.urbanist(
+              color: AppColor.white,
+              fontSize: fontSize,
+              fontWeight: FontWeight.w700,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
       ),
     );
   }

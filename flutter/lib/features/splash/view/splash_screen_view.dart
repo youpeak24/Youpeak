@@ -52,25 +52,29 @@ class _SplashScreenViewState extends State<SplashScreenView> {
     initApp();
   }
 
+  /// A start-up lookup that may fail or hang (no Play services, weak signal).
+  /// Neither may stop the rest of the app from initialising.
+  Future<String?> _optional(String what, Future<String?> Function() read) async {
+    try {
+      return await read().timeout(const Duration(seconds: 3));
+    } catch (e) {
+      log("Splash: $what unavailable: $e");
+      return null;
+    }
+  }
+
   Future<void> initApp() async {
     try {
-      final deviceId = await DeviceIdentity.get().timeout(
-        const Duration(seconds: 3),
-        onTimeout: () => "",
-      );
+      final deviceId = await _optional("device id", DeviceIdentity.get);
       // Web push needs a service worker + VAPID key that aren't set up, so
       // the web app registers without an FCM token (as a denied-permission
       // phone would).
-      final fcmToken = PlatformInfo.isWeb
-          ? ""
-          : await FirebaseMessaging.instance.getToken().timeout(
-                const Duration(seconds: 3),
-                onTimeout: () => "",
-              );
+      final fcmToken = PlatformInfo.isWeb ? "" : await _optional("push token", () => FirebaseMessaging.instance.getToken());
 
-      if (deviceId != null && fcmToken != null) {
-        await Database().init(deviceId, fcmToken);
-      }
+      // Without a fresh value, keep the one saved by an earlier launch.
+      await Database()
+          .init(deviceId ?? Database.deviceId ?? "", fcmToken ?? Database.fcmToken ?? "")
+          .timeout(const Duration(seconds: 6), onTimeout: () {});
 
       await Future.wait([
         AppSession.ready(),
@@ -93,21 +97,19 @@ class _SplashScreenViewState extends State<SplashScreenView> {
       splashScreen();
       return;
     }
-    final packageInfo = await PackageInfo.fromPlatform();
-    final currentVersion = packageInfo.version;
-    log("Current version ==> ${packageInfo.version}");
-
-    final latestVersion = PlatformInfo.isIOS
-        ? AdminSettingsApi.adminSettingsModel?.setting?.iosAppVersion ?? ""
-        : AdminSettingsApi.adminSettingsModel?.setting?.androidAppVersion ?? "";
-
-    log("Latest version ==> $latestVersion");
-    if (latestVersion.isEmpty) {
-      log("⚠️ Latest version missing from API");
-      splashScreen();
-      return;
+    var updateRequired = false;
+    try {
+      final currentVersion = (await PackageInfo.fromPlatform()).version;
+      final latestVersion = PlatformInfo.isIOS
+          ? AdminSettingsApi.adminSettingsModel?.setting?.iosAppVersion ?? ""
+          : AdminSettingsApi.adminSettingsModel?.setting?.androidAppVersion ?? "";
+      log("Current version ==> $currentVersion, latest version ==> $latestVersion");
+      updateRequired = isUpdateRequired(currentVersion, latestVersion);
+    } catch (e) {
+      log("Splash: version check skipped: $e");
     }
-    if (isUpdateRequired(currentVersion, latestVersion)) {
+
+    if (updateRequired) {
       Get.dialog(
         const ForceUpdateDialog(),
         barrierDismissible: false,
@@ -115,17 +117,6 @@ class _SplashScreenViewState extends State<SplashScreenView> {
     } else {
       splashScreen();
     }
-  }
-
-  bool isUpdateRequired(String current, String latest) {
-    final currentParts = current.split('.').map(int.parse).toList();
-    final latestParts = latest.split('.').map(int.parse).toList();
-
-    for (int i = 0; i < latestParts.length; i++) {
-      if (currentParts[i] < latestParts[i]) return true;
-      if (currentParts[i] > latestParts[i]) return false;
-    }
-    return false;
   }
 
   /// The profile couldn't be loaded for a transient reason. The user stays
@@ -218,8 +209,7 @@ class _SplashScreenViewState extends State<SplashScreenView> {
               Get.offAll(() => const MainHomePageView());
             }
           } else {
-            print("splash log out >>>>>>>>>>>>>>>>>>>");
-            Database.logOut();
+            // Nobody is signed in, so there is nothing to sign out of.
             Get.offAll(() => const LoginView());
           }
         }

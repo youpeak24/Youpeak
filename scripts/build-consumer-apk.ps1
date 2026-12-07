@@ -136,7 +136,10 @@ try {
     $buildStarted = Get-Date
     Push-Location $appRoot
     try {
-        & flutter build apk --release "--dart-define-from-file=$definePath"
+        # Phones are ARM; leaving x86_64 out of the shared APK makes it much
+        # smaller. A -Development build keeps it, for the emulator.
+        $targetArgs = if ($Development) { @() } else { @('--target-platform', 'android-arm,android-arm64') }
+        & flutter build apk --release @targetArgs "--dart-define-from-file=$definePath"
         if ($LASTEXITCODE -ne 0) { throw 'Flutter release APK build failed. No APK was produced.' }
     } finally { Pop-Location }
 

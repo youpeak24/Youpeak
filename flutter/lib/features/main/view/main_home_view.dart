@@ -332,51 +332,25 @@ class _MainHomePageViewState extends State<MainHomePageView> {
 
   Widget _buildPhone(BuildContext context) {
     return Scaffold(
-      floatingActionButton: Obx(() {
-        final dark = isDarkMode.value;
-        return Padding(
-          padding: const EdgeInsets.only(top: 55),
-          child: AppPressable(
-            onTap: _openCreateMenu,
-            pressedScale: 0.92,
-            semanticLabel: AppStrings.create.tr,
-            child: Container(
-              height: 62,
-              width: 62,
-              alignment: Alignment.center,
-              margin: const EdgeInsets.only(top: 4),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                // A ring in the bar's own colour makes the button read as
-                // seated in the bar rather than pasted over it.
-                border: Border.all(color: dark ? AppColor.mainDark : AppColor.white, width: 5),
-                gradient: AppColor.brandGradient,
-                boxShadow: AppElevation.glow(AppColor.brandTeal, strength: 0.22),
-              ),
-              child: const AppIcon(AppIcons.extraCreate, color: AppColor.white, size: 28),
-            ),
-          ),
-        );
-      }),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       backgroundColor: isDarkMode.value ? AppColor.mainDark : AppColor.white,
-      bottomNavigationBar: Obx(
-        () {
-          final dark = isDarkMode.value;
-          return Container(
-            // Android 15+ draws edge-to-edge: grow by the gesture/nav-bar inset
-            // so the items stay above it (spec 2.F safe-area support).
-            height: (PlatformInfo.isIOS)
-                ? Get.height / 9.5
-                : (PlatformInfo.isAndroidOrWeb)
-                    ? Get.height / 13.1 + MediaQuery.paddingOf(context).bottom
-                    : 0,
-            padding: EdgeInsets.only(bottom: PlatformInfo.isIOS ? 0 : MediaQuery.paddingOf(context).bottom),
-            width: double.infinity,
+      bottomNavigationBar: Obx(() {
+        final dark = isDarkMode.value;
+        final inset = MediaQuery.paddingOf(context).bottom;
+        return Container(
+          color: dark ? AppColor.mainDark : AppColor.white,
+          padding: EdgeInsets.fromLTRB(14, 6, 14, (inset > 0 ? inset : 0) + 10),
+          child: Container(
+            height: 68,
             decoration: BoxDecoration(
-              color: dark ? AppColor.mainDark : AppColor.white,
-              border: Border(top: BorderSide(color: AppElevation.hairline(dark))),
-              boxShadow: dark ? const [] : [BoxShadow(color: const Color(0xFF0A2A18).withValues(alpha: 0.06), blurRadius: 16, offset: const Offset(0, -4))],
+              color: dark ? AppColor.darkElevated : AppColor.white,
+              borderRadius: BorderRadius.circular(34),
+              border: Border.all(color: AppElevation.hairline(dark)),
+              boxShadow: dark
+                  ? const []
+                  : [
+                      BoxShadow(color: const Color(0xFF0A2A18).withValues(alpha: 0.12), blurRadius: 24, offset: const Offset(0, 8)),
+                      BoxShadow(color: const Color(0xFF0A2A18).withValues(alpha: 0.05), blurRadius: 4, offset: const Offset(0, 1)),
+                    ],
             ),
             child: Row(
               children: [
@@ -392,23 +366,7 @@ class _MainHomePageViewState extends State<MainHomePageView> {
                   title: AppStrings.shorts.tr,
                   index: 1,
                 ),
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 7),
-                      child: Text(
-                        AppStrings.create.tr,
-                        maxLines: 1,
-                        style: GoogleFonts.urbanist(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: dark ? AppColor.mutedTextDark : AppColor.mutedText,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                _CreateBarButton(onTap: _openCreateMenu),
                 BottomBarItemUi(
                   activeIcon: AppIcons.boldPlay,
                   icon: AppIcons.videoCircle,
@@ -423,14 +381,74 @@ class _MainHomePageViewState extends State<MainHomePageView> {
                 ),
               ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      }),
       body: PageView.builder(
         itemCount: navigationPages.length,
         physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) => Obx(() => navigationPages[AppSettings.navigationIndex.value]),
       ),
+    );
+  }
+}
+
+/// The centre "Create" action of the bottom bar: a gradient disc that rises
+/// above the bar's top edge, with its label seated underneath.
+class _CreateBarButton extends StatelessWidget {
+  const _CreateBarButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Obx(() {
+        final dark = isDarkMode.value;
+        return Semantics(
+          button: true,
+          label: AppStrings.create.tr,
+          excludeSemantics: true,
+          child: AppPressable(
+            onTap: onTap,
+            pressedScale: 0.92,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.topCenter,
+              children: [
+                Positioned(
+                  top: -14,
+                  child: Container(
+                    height: 54,
+                    width: 54,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      // A ring in the page colour seats the disc in the bar.
+                      border: Border.all(color: dark ? AppColor.mainDark : AppColor.white, width: 5),
+                      gradient: AppColor.brandGradient,
+                      boxShadow: AppElevation.glow(AppColor.brandTeal, strength: 0.32),
+                    ),
+                    child: const AppIcon(AppIcons.extraCreate, color: AppColor.white, size: 26),
+                  ),
+                ),
+                Positioned(
+                  bottom: 9,
+                  child: Text(
+                    AppStrings.create.tr,
+                    maxLines: 1,
+                    style: GoogleFonts.urbanist(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: dark ? AppColor.mutedTextDark : AppColor.mutedText,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }),
     );
   }
 }
@@ -510,18 +528,18 @@ class BottomBarItemUi extends StatelessWidget {
             final dark = isDarkMode.value;
             final activeColor = dark ? AppColor.brightGreen : AppColor.primaryColor;
             return SizedBox(
-              height: 60,
+              height: 68,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   AnimatedContainer(
                     duration: AppMotion.of(context),
                     curve: AppMotion.curve,
-                    height: 30,
-                    width: selected ? 56 : 30,
+                    height: 32,
+                    width: selected ? 52 : 32,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(16),
                       color: selected ? activeColor.withValues(alpha: dark ? 0.20 : 0.12) : Colors.transparent,
                     ),
                     child: AnimatedScale(
@@ -544,7 +562,7 @@ class BottomBarItemUi extends StatelessWidget {
                         title,
                         maxLines: 1,
                         style: GoogleFonts.urbanist(
-                          fontSize: 12,
+                          fontSize: 11.5,
                           fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                           color: selected ? activeColor : (dark ? AppColor.mutedTextDark : AppColor.grey),
                         ),

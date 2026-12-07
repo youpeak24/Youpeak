@@ -163,8 +163,11 @@ android {
         minSdkVersion 24
         targetSdkVersion 36
         multiDexEnabled true
-        versionCode 2
-        versionName "1.1.2"
+        // From `version:` in pubspec.yaml (name+code), or --build-name /
+        // --build-number. Android refuses to install a lower versionCode over a
+        // higher one, so raise the number after "+" for every APK you share.
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
         // A hardcoded ndk.abiFilters here (all 3 ABIs — the same set
         // that's already bundled by default, so removing it doesn't
         // change a plain `flutter build apk --release`) directly
@@ -174,6 +177,22 @@ android {
         // and splits.abi.filters set at once ("Conflicting
         // configuration"). Removing this lets --split-per-abi's own
         // filter list control which ABIs get built.
+    }
+
+    // Keeps a shared APK small enough to download and install on ordinary
+    // phones: native libraries are stored compressed (about half the file
+    // size). An app bundle for Play keeps Play's recommended uncompressed form.
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = !gradle.startParameter.taskNames.any { it.toLowerCase().contains('bundle') }
+            // A build limited to ARM phones (scripts/build-consumer-apk.ps1)
+            // must not carry the plugins' x86 libraries: an x86 device would
+            // accept the APK and then crash for lack of the Flutter engine.
+            def targets = project.findProperty('target-platform')?.toString()
+            if (targets && !targets.contains('android-x64')) {
+                excludes += ['lib/x86/**', 'lib/x86_64/**']
+            }
+        }
     }
 
     signingConfigs {
