@@ -10,8 +10,8 @@
   environment, written to a temporary defines file that is deleted afterwards,
   never printed and never placed on a command line.
 
-  Against production (default) it needs the key, from flutter/.env.web.local
-  (copy flutter/web.env.example) or the YOUPEAK_API_SECRET_KEY variable:
+  Against production (default) it needs the key, from flutter/.env
+  (copy flutter/.env.example) or the YOUPEAK_API_SECRET_KEY variable:
     powershell -ExecutionPolicy Bypass -File scripts/run-web-dev.ps1
   Against the local stack (tools/local-dev/start.js running):
     powershell -File scripts/run-web-dev.ps1 -Local
@@ -57,7 +57,7 @@ if ($Local) {
     if ([string]::IsNullOrWhiteSpace($key)) { $key = $webEnv['YOUPEAK_API_SECRET_KEY'] }
     if (-not $ApiBaseUrl) { $ApiBaseUrl = $webEnv['YOUPEAK_API_BASE_URL'] }
     if ([string]::IsNullOrWhiteSpace($key)) {
-        throw 'No client API key, so the backend would answer every login with HTTP 401. Set YOUPEAK_API_SECRET_KEY in flutter/.env.web.local (copy flutter/web.env.example).'
+        throw 'No client API key, so the backend would answer every login with HTTP 401. Set YOUPEAK_API_SECRET_KEY in flutter/.env (copy flutter/.env.example).'
     }
     if ($key.Length -lt 16 -or $key -match '\s' -or $key.Contains('PRIVATE KEY') -or $key.TrimStart().StartsWith('{')) {
         throw 'That does not look like the client API key (never use a service-account JSON or private key).'

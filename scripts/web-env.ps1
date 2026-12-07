@@ -1,7 +1,7 @@
-# Reads flutter/.env.web.local (see flutter/web.env.example) into a hashtable.
+# Reads flutter/.env (template: flutter/.env.example) into a hashtable.
 # Returns an empty table when the file does not exist. Values are never printed.
 function Read-WebEnvFile {
-    $path = Join-Path (Split-Path -Parent $PSScriptRoot) 'flutter/.env.web.local'
+    $path = Join-Path (Split-Path -Parent $PSScriptRoot) 'flutter/.env'
     $values = @{}
     if (-not (Test-Path -LiteralPath $path)) { return $values }
     foreach ($line in Get-Content -LiteralPath $path -Encoding UTF8) {

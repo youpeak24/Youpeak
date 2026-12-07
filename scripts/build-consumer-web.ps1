@@ -11,7 +11,7 @@ $webEnv = Read-WebEnvFile
 $clientKey = $env:YOUPEAK_API_SECRET_KEY
 if ([string]::IsNullOrWhiteSpace($clientKey)) { $clientKey = $webEnv['YOUPEAK_API_SECRET_KEY'] }
 if ([string]::IsNullOrWhiteSpace($clientKey)) {
-    throw 'Set YOUPEAK_API_SECRET_KEY in flutter/.env.web.local (copy flutter/web.env.example) to the backend secretKey value, then rerun. Do not use a Firebase private key or an R2 secret.'
+    throw 'Set YOUPEAK_API_SECRET_KEY in flutter/.env (copy flutter/.env.example) to the backend secretKey value, then rerun. Do not use a Firebase private key or an R2 secret.'
 }
 if (-not $PSBoundParameters.ContainsKey('ApiBaseUrl')) {
     if ($env:YOUPEAK_API_BASE_URL) { $ApiBaseUrl = $env:YOUPEAK_API_BASE_URL }
